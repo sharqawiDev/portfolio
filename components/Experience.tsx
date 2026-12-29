@@ -1,190 +1,92 @@
 "use client";
 
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
-import ScrollReveal from "./ScrollReveal";
+import { useRef } from "react";
+import { jobs } from "@/data/profile";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 
-interface ExperienceItemProps {
-  company: string;
-  role: string;
-  period: string;
-  description: string[];
-  tags: string[];
-  logoUrl: string;
-}
+function Job({ job }: { job: (typeof jobs)[number] }) {
+  const ref = useRef<HTMLLIElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.45"] });
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 22 });
+  // Each card swings up from lying flat as it scrolls into view.
+  const rotateX = useTransform(p, [0, 1], [38, 0]);
+  const scale = useTransform(p, [0, 1], [0.88, 1]);
+  const dot = useTransform(p, [0.5, 1], [0.4, 1]);
 
-function ExperienceItem({
-  company,
-  role,
-  period,
-  description,
-  tags,
-  logoUrl,
-  index,
-}: ExperienceItemProps & { index: number }) {
   return (
-    <ScrollReveal delay={index * 150} direction="up">
-      <div className="relative pl-0 md:pl-8 pb-12 last:pb-0 group">
-        {/* Timeline line */}
-        <div className="absolute left-[7px] top-4 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800 group-last:hidden hidden md:block" />
-
-        {/* Timeline dot */}
-        <div className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-[3px] border-emerald-500 bg-[var(--background)] z-10 group-hover:bg-emerald-500 transition-colors duration-300 hidden md:block" />
-
-        {/* Content card */}
-        <div className="card-hover bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 md:ml-4">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+    <li ref={ref} className="relative pb-10 pl-9 last:pb-0 sm:pl-14">
+      <motion.span
+        aria-hidden="true"
+        style={{ scale: dot }}
+        className="absolute left-0 top-8 h-[18px] w-[18px] rounded-full border-4 border-emerald-400 bg-page shadow-[0_0_24px_4px_rgba(16,185,129,0.6)]"
+      />
+      <motion.div style={{ rotateX, scale, transformPerspective: 1100, transformOrigin: "50% 100%" }}>
+        <TiltCard tilt={4} className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              {/* Company Logo */}
-              <div className="relative w-11 h-11 flex-shrink-0 bg-[var(--surface-alt)] rounded-lg p-2 border border-[var(--border)]">
-                <Image
-                  src={logoUrl}
-                  alt={`${company} logo`}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white p-2">
+                <Image src={job.logo} alt="" width={44} height={44} className="h-10 w-10 object-contain" />
+              </span>
               <div>
-                <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                  {role}
-                </h3>
-                <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                  {company}
-                </p>
+                <h3 className="text-xl font-semibold">{job.role}</h3>
+                <p className="font-medium text-accent">{job.company}</p>
               </div>
             </div>
-            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-500 whitespace-nowrap mt-1">
-              {period}
-            </span>
+            <p className="font-mono text-sm text-muted">{job.period}</p>
           </div>
-
-          <ul className="space-y-2.5 mb-5">
-            {description.map((item, i) => (
-              <li
-                key={i}
-                className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed flex items-start gap-3"
-              >
-                <span className="text-emerald-500 mt-1.5 flex-shrink-0">
-                  <svg
-                    width="6"
-                    height="6"
-                    viewBox="0 0 6 6"
-                    fill="currentColor"
-                  >
-                    <rect width="6" height="6" rx="1" />
-                  </svg>
-                </span>
-                <span>{item}</span>
+          <ul className="mt-6 space-y-3 leading-relaxed text-muted">
+            {job.points.map((point) => (
+              <li key={point} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                {point}
               </li>
             ))}
           </ul>
-
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag, i) => (
-              <span
-                key={i}
-                className="skill-tag px-2.5 py-1 text-[11px] font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded-md border border-transparent hover:border-emerald-500/30 transition-colors duration-200"
-              >
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {job.tags.map((tag) => (
+              <motion.li key={tag} whileHover={{ y: -4, scale: 1.06 }} transition={{ type: "spring", stiffness: 400, damping: 12 }} className="tag">
                 {tag}
-              </span>
+              </motion.li>
             ))}
-          </div>
-        </div>
-      </div>
-    </ScrollReveal>
+          </ul>
+        </TiltCard>
+      </motion.div>
+    </li>
   );
 }
 
 export default function Experience() {
-  const experiences: ExperienceItemProps[] = [
-    {
-      company: "Mozn",
-      role: "Senior Software Engineer (Promoted twice)",
-      period: "Aug 2022 — Present",
-      logoUrl: "/assets/mozn-logo.png",
-      description: [
-        "Developed comprehensive financial transaction screening web application using React 18 and TypeScript with 40+ page components and 100+ reusable UI components",
-        "Engineered complex rule builder interface with drag-and-drop functionality for pre-screening and post-screening rules",
-        "Architected scalable frontend application using React Query and Zustand, reducing unnecessary API calls",
-        "Built enterprise-grade authentication system with Keycloak, implementing OAuth 2.0, JWT, and PBAC",
-        "Led code reviews and mentored junior developers on React, TypeScript, and testing best practices",
-      ],
-      tags: [
-        "React 18",
-        "TypeScript",
-        "React Query",
-        "Zustand",
-        "TailwindCSS",
-        "Radix UI",
-        "Vitest",
-        "Cypress",
-        "Keycloak",
-        "OAuth 2.0",
-      ],
-    },
-    {
-      company: "Alinma Bank — AlinmaPay",
-      role: "Frontend Developer",
-      period: "Mar 2021 — Aug 2022",
-      logoUrl: "/assets/alinmapay-logo.svg",
-      description: [
-        "Developed and implemented multiple pages for the AlinmaPay mobile e-wallet application",
-        "Created HTTP handlers and services to facilitate seamless integration with backend RESTful APIs",
-        "Designed and built user-facing features to enhance the mobile banking experience",
-        "Debugged and resolved critical defects in production ensuring reliability and performance",
-      ],
-      tags: [
-        "Angular",
-        "TypeScript",
-        "Cordova",
-        "RESTful APIs",
-        "Mobile Development",
-      ],
-    },
-    {
-      company: "Nana",
-      role: "IoT Engineer",
-      period: "Jan 2020 — Mar 2021",
-      logoUrl: "/assets/nana-logo.webp",
-      description: [
-        "Designed and developed IoT products encompassing both hardware and software solutions for retail automation",
-        "Built mobile applications using React Native for IoT device control, monitoring, and diagnostics",
-        "Created web applications with React and Firebase for real-time communication with IoT devices",
-        "Developed innovative solutions including automated product photography systems and inventory tracking devices",
-      ],
-      tags: [
-        "React Native",
-        "React",
-        "Firebase",
-        "IoT",
-        "Arduino",
-        "Raspberry Pi",
-      ],
-    },
-  ];
+  const list = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.6", "end 0.6"] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
+  const head = useTransform(drawn, (value) => `${value * 100}%`);
 
   return (
-    <section
-      id="experience"
-      className="px-6 py-24 md:py-32"
-    >
-      <div className="max-w-3xl mx-auto">
-        <ScrollReveal>
-          <div className="mb-16">
-            <span className="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 tracking-widest uppercase mb-3 block">
-              Career
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-zinc-100">
-              Experience
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <div className="space-y-2">
-          {experiences.map((exp, index) => (
-            <ExperienceItem key={index} index={index} {...exp} />
+    <section id="experience" className="py-24 md:py-32">
+      <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
+        <Reveal>
+          <h2 className="title">Experience</h2>
+        </Reveal>
+        <ol ref={list} className="relative mt-14">
+          <span aria-hidden="true" className="absolute bottom-0 left-2 top-8 w-0.5 rounded bg-line" />
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: drawn }}
+            className="absolute bottom-0 left-2 top-8 w-0.5 origin-top rounded bg-gradient-to-b from-emerald-500 to-teal-300"
+          />
+          <span aria-hidden="true" className="absolute bottom-0 left-[9px] top-8">
+            <motion.span
+              style={{ top: head }}
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-200 p-1 shadow-[0_0_26px_10px_rgba(45,212,191,0.65)]"
+            />
+          </span>
+          {jobs.map((job) => (
+            <Job key={job.company} job={job} />
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

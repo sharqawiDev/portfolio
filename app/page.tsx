@@ -1,21 +1,25 @@
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
-import Achievements from "@/components/Achievements";
 import Projects from "@/components/Projects";
+import Achievements from "@/components/Achievements";
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[var(--background)] transition-colors duration-300">
+    <div className="relative z-10 overflow-x-clip">
       <Navbar />
-      <Hero />
-      <Experience />
-      <Skills />
-      <Achievements />
-      <Projects />
+      <main>
+        <Hero />
+        <Marquee />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Achievements />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

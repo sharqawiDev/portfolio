@@ -39,3 +39,6 @@ next-env.d.ts
 *.docx
 *.py
 *.txt
+
+# CanvasKit is copied from node_modules on install
+/public/canvaskit/

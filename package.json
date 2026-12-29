@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "postinstall": "node scripts/copy-canvaskit.mjs"
   },
   "dependencies": {
+    "canvaskit-wasm": "^0.42.0",
+    "motion": "^15.0.3",
     "next": "^14.2.18",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

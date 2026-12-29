@@ -1,165 +1,64 @@
 "use client";
 
-import {
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiNodedotjs,
-  SiAngular,
-  SiPython,
-  SiTailwindcss,
-  SiDocker,
-  SiGit,
-  SiGithub,
-  SiFirebase,
-  SiVite,
-  SiJest,
-  SiCypress,
-  SiLinux,
-} from "react-icons/si";
-import { TbBrandReactNative } from "react-icons/tb";
-import ScrollReveal from "./ScrollReveal";
-
-interface SkillCategory {
-  title: string;
-  skills: { name: string; icon?: React.ReactNode }[];
-}
+import { motion } from "motion/react";
+import { useState } from "react";
+import { skillGroups } from "@/data/profile";
+import { icons } from "@/lib/icons";
+import Reveal from "./Reveal";
+import SkillSphere from "./SkillSphere";
 
 export default function Skills() {
-  const skillCategories: SkillCategory[] = [
-    {
-      title: "Languages & Frameworks",
-      skills: [
-        { name: "JavaScript", icon: <SiJavascript className="w-5 h-5" /> },
-        { name: "TypeScript", icon: <SiTypescript className="w-5 h-5" /> },
-        { name: "React", icon: <SiReact className="w-5 h-5" /> },
-        {
-          name: "React Native",
-          icon: <TbBrandReactNative className="w-5 h-5" />,
-        },
-        { name: "Node.js", icon: <SiNodedotjs className="w-5 h-5" /> },
-        { name: "Angular", icon: <SiAngular className="w-5 h-5" /> },
-        { name: "Python", icon: <SiPython className="w-5 h-5" /> },
-        { name: "SQL" },
-      ],
-    },
-    {
-      title: "State Management & Data",
-      skills: [
-        { name: "React Query" },
-        { name: "Zustand" },
-        { name: "Redux" },
-      ],
-    },
-    {
-      title: "UI & Styling",
-      skills: [
-        { name: "TailwindCSS", icon: <SiTailwindcss className="w-5 h-5" /> },
-        { name: "SASS" },
-        { name: "Radix UI" },
-        { name: "Styled Components" },
-      ],
-    },
-    {
-      title: "Testing & Quality",
-      skills: [
-        { name: "Vitest" },
-        { name: "Jest", icon: <SiJest className="w-5 h-5" /> },
-        { name: "Cypress", icon: <SiCypress className="w-5 h-5" /> },
-        { name: "Testing Library" },
-      ],
-    },
-    {
-      title: "Build Tools & DevOps",
-      skills: [
-        { name: "Vite", icon: <SiVite className="w-5 h-5" /> },
-        { name: "Webpack" },
-        { name: "Docker", icon: <SiDocker className="w-5 h-5" /> },
-        { name: "Git", icon: <SiGit className="w-5 h-5" /> },
-        { name: "GitHub Actions", icon: <SiGithub className="w-5 h-5" /> },
-        { name: "Storybook" },
-      ],
-    },
-    {
-      title: "Backend & APIs",
-      skills: [
-        { name: "Firebase", icon: <SiFirebase className="w-5 h-5" /> },
-        { name: "RESTful APIs" },
-        { name: "OpenAPI" },
-        { name: "Orval" },
-      ],
-    },
-    {
-      title: "Authentication & Security",
-      skills: [
-        { name: "Keycloak" },
-        { name: "OAuth 2.0" },
-        { name: "JWT" },
-        { name: "PKCE" },
-      ],
-    },
-    {
-      title: "Other Tools",
-      skills: [
-        { name: "Linux", icon: <SiLinux className="w-5 h-5" /> },
-        { name: "Arduino" },
-        { name: "Raspberry Pi" },
-        { name: "Cordova" },
-        { name: "React Hook Form" },
-        { name: "Zod" },
-      ],
-    },
-  ];
+  const [chosen, setChosen] = useState<number | null>(null);
 
   return (
-    <section
-      id="skills"
-      className="px-6 py-24 md:py-32 bg-[var(--surface-alt)]"
-    >
-      <div className="max-w-5xl mx-auto">
-        <ScrollReveal>
-          <div className="mb-16">
-            <span className="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 tracking-widest uppercase mb-3 block">
-              Toolkit
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-zinc-100">
-              Skills & Technologies
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skillCategories.map((category, categoryIndex) => (
-            <ScrollReveal
-              key={categoryIndex}
-              delay={categoryIndex * 80}
-              direction="up"
-            >
-              <div className="card-hover bg-[var(--surface)] border border-[var(--border)] rounded-xl p-5 h-full">
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  {category.title}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div
-                      key={skillIndex}
-                      className="group flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-50 dark:bg-zinc-800/50 rounded-md hover:bg-emerald-50 dark:hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/20 transition-all duration-200 cursor-default"
-                    >
-                      {skill.icon && (
-                        <span className="text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-200">
-                          {skill.icon}
-                        </span>
-                      )}
-                      <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200 transition-colors duration-200">
-                        {skill.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
+    <section id="skills" className="py-24 md:py-32">
+      <div className="wrap">
+        <Reveal className="max-w-2xl">
+          <h2 className="title">Skills &amp; technologies</h2>
+          <p className="mt-4 text-lg text-muted">Throw the ball to spin it, or point at a group to find it.</p>
+        </Reveal>
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <SkillSphere lit={chosen === null ? null : skillGroups[chosen].skills} />
+          </Reveal>
+          <ul className="grid gap-3 sm:grid-cols-2" onPointerLeave={() => setChosen(null)}>
+            {skillGroups.map((group, i) => (
+              <motion.li
+                key={group.title}
+                initial={{ opacity: 0, x: 60 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                transition={{ type: "spring", stiffness: 140, damping: 17, delay: (i % 2) * 0.08 }}
+                onPointerEnter={() => setChosen(i)}
+                className={`relative rounded-3xl border border-line bg-card p-5 ${i === 0 ? "sm:col-span-2" : ""}`}
+              >
+                {chosen === i && (
+                  <motion.span
+                    layoutId="skill-ring"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    className="absolute -inset-px rounded-3xl border-2 border-emerald-400 bg-emerald-400/10"
+                  />
+                )}
+                <h3 className="relative font-semibold">{group.title}</h3>
+                <ul className="relative mt-3 flex flex-wrap gap-2">
+                  {group.skills.map((name) => {
+                    const Icon = icons[name];
+                    return (
+                      <motion.li
+                        key={name}
+                        whileHover={{ y: -4, scale: 1.08 }}
+                        transition={{ type: "spring", stiffness: 420, damping: 12 }}
+                        className="tag flex items-center gap-1.5"
+                      >
+                        {Icon && <Icon aria-hidden="true" className="h-3.5 w-3.5 text-accent" />} {name}
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
